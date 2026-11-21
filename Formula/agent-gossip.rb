@@ -2,7 +2,7 @@ class AgentGossip < Formula
   desc "mesh network for agents"
   homepage "https://github.com/agent-habilis/agent-gossip"
   license "MIT"
-  version "0.15.0"
+  version "0.16.0"
 
   # The release workflow rewrites every version and digest below, matching a
   # `sha256` line only where it directly follows its `url`. Nothing may be put
@@ -11,20 +11,20 @@ class AgentGossip < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/agent-habilis/agent-gossip/releases/download/v#{version}/agent-gossip-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "24867ef3d1343a156718b235903bc7c210210f62a8fc5584c7595e3c8d2c89b7"
+      sha256 "e182be8e5953eeb5e6e43f66455c5270e1e76bf46f7f90f23dbe3591d9f085fe"
     else
       url "https://github.com/agent-habilis/agent-gossip/releases/download/v#{version}/agent-gossip-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "1cc91100b19a3456e21bf3a45be364c2d82cc0658e9590f180a89ed7e2a280df"
+      sha256 "5c285c6c9136005924c6505a1ca57a2c74cace6727c4efd32bf9dfd5fb2e9d14"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
       url "https://github.com/agent-habilis/agent-gossip/releases/download/v#{version}/agent-gossip-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "62f9a613ae5528cfd59350887e8a8a388808e3bfed0a2b7bb32e9e3b92ac2140"
+      sha256 "1631e5db7fe5f28ee14690e9e11233235f482af239574fb7ae95e3e9a9636999"
     elsif Hardware::CPU.arm?
       url "https://github.com/agent-habilis/agent-gossip/releases/download/v#{version}/agent-gossip-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "6c52a04ed5dce096a58fbfd2e4470d582feed4bdd89c12d9bf748d59f75a48fb"
+      sha256 "6adc7d4698bc4904aad012dead4d9ce95a3972e1004041f2dd8ef056494d568c"
     end
   end
 
