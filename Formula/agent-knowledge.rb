@@ -2,7 +2,7 @@ class AgentKnowledge < Formula
   desc "Share a folder over habilis-network with live two-way sync"
   homepage "https://github.com/agent-habilis/agent-knowledge"
   license "BUSL-1.1"
-  version "0.1.1"
+  version "0.2.0"
 
   # The release workflow rewrites every version and digest below, matching a
   # `sha256` line only where it directly follows its `url`. Nothing may be put
@@ -12,20 +12,20 @@ class AgentKnowledge < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/agent-habilis/agent-knowledge/releases/download/v#{version}/agent-knowledge-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "78396023cc25a70ee8f956703597529c7a94379ecbe1d63fe33c3fd1d8aaaf6f"
+      sha256 "4f9c5d6b30b577f8fa1e0d758c593c17a4179593d6f668284aea35063f65d280"
     else
       url "https://github.com/agent-habilis/agent-knowledge/releases/download/v#{version}/agent-knowledge-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "b01e348d8e68759c64add52b5e72beb6abf07b87d65d2fd15486cccf7c592d81"
+      sha256 "40e569db9040cd813ae4fe2cc0a98d7aae55e88bb88db63de22ea63b5e1ba8df"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
       url "https://github.com/agent-habilis/agent-knowledge/releases/download/v#{version}/agent-knowledge-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "e6dff92ee6b9a32a298f451a713eb6b51baf93ad19d912d920cb3b40ec55bcba"
+      sha256 "319434c9b147934bac0bb38acff04f8944d8fc8718a00f39071fe6d7699e765f"
     elsif Hardware::CPU.arm?
       url "https://github.com/agent-habilis/agent-knowledge/releases/download/v#{version}/agent-knowledge-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "cdb88682cdb5452c516a7eb217a3923fd3d78d0fb92df7d08d279d0fd862a839"
+      sha256 "2e4142827b0657ae7fa9e4934938dabb71157a2df6312613480998f36e293aff"
     end
   end
 
