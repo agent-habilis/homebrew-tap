@@ -6,8 +6,7 @@ class AgentTunnel < Formula
 
   # The release workflow rewrites every version and digest below, matching a
   # `sha256` line only where it directly follows its `url`. Nothing may be put
-  # between the two, or that pair keeps its stale digest through the bump and
-  # ships a formula that cannot verify.
+  # between the two: the bump then fails, as it checks each digest landed.
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/agent-habilis/agent-tunnel/releases/download/v#{version}/agent-tunnel-v#{version}-aarch64-apple-darwin.tar.gz"
@@ -35,16 +34,20 @@ class AgentTunnel < Formula
   # Registering the MCP server writes the agent app's config in `$HOME`, which
   # `install` and `post_install` cannot reach: both are sandboxed. It stays the
   # user's step.
+  # The Linux binaries are built on Ubuntu 24.04, so they need glibc 2.39 or
+  # newer: on an older distro the install works and the binary will not start.
   def caveats
-    <<~EOS
+    text = <<~EOS
       Let Claude Code share folders and ports through agent-tunnel:
         claude mcp add --scope user agent-tunnel -- #{opt_bin}/agent-tunnel mcp
 
       Other agent apps: see "agent-tunnel mcp" in the README.
     EOS
+    text += "\nOn Linux, agent-tunnel needs glibc 2.39 or newer (Ubuntu 24.04, Debian 13).\n" if OS.linux?
+    text
   end
 
   test do
-    assert_match "agent-tunnel", shell_output("#{bin}/agent-tunnel --version")
+    assert_match version.to_s, shell_output("#{bin}/agent-tunnel --version")
   end
 end
