@@ -1,7 +1,7 @@
 class AgentTunnel < Formula
   desc "Share a folder or a local port with browsers, peer to peer"
   homepage "https://github.com/agent-habilis/agent-tunnel"
-  version "0.1.0"
+  version "0.1.1"
   license "MIT"
 
   # The release workflow rewrites every version and digest below, matching a
@@ -10,20 +10,20 @@ class AgentTunnel < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/agent-habilis/agent-tunnel/releases/download/v#{version}/agent-tunnel-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "97f0c74b2b70ebe5ab9952140546d38a0aed16353d520f6c227553304c5368fa"
+      sha256 "fa5955e45100c07910ceaff2bfacf8b65b26a284c2dd2f49047e8e620889f9b3"
     else
       url "https://github.com/agent-habilis/agent-tunnel/releases/download/v#{version}/agent-tunnel-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "bbde1189dc663a7d3807a5131c31817ceb2c967d686fc85d2f0412aa98116681"
+      sha256 "aa663698a3bd9db78da7347df5c665d4b3c4d77f81118c10b7c52a44faeb0069"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
       url "https://github.com/agent-habilis/agent-tunnel/releases/download/v#{version}/agent-tunnel-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c4778a2302f93e16417418b73addf98eebf72fd784b110c5f2dfd76b71d2fc44"
+      sha256 "1404174e9e13fc11ee4ab867ab7aacf2843e1f815990d473d9c8b2190e22fee6"
     elsif Hardware::CPU.arm?
       url "https://github.com/agent-habilis/agent-tunnel/releases/download/v#{version}/agent-tunnel-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "c7046af1bef3a2a11559e2f76bdee67895f1743e492340614e6a50e5c4dcb250"
+      sha256 "35882f0bddbb1eb1e1ef9f73261f98699db658103fd8679caf33d52507b07d3e"
     end
   end
 
