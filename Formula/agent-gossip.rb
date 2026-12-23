@@ -38,11 +38,13 @@ class AgentGossip < Formula
   # which harnesses are on the machine. It stays the user's step.
   def caveats
     <<~EOS
-      Install the skills into every harness detected on this machine:
+      Install the MCP server and plugins:
       ! agent-gossip plug
 
       Then check the setup with:
       ! agent-gossip doctor
+
+      Docs: https://agent-gossip.com/docs/getting-started/
     EOS
   end
 
