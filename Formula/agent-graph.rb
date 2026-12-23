@@ -2,7 +2,7 @@ class AgentGraph < Formula
   desc "find, print, and draw graphs of agents"
   homepage "https://github.com/agent-habilis/agent-graph"
   license "MIT"
-  version "0.2.0"
+  version "0.4.0"
 
   # The release workflow rewrites every version and digest below, matching a
   # `sha256` line only where it directly follows its `url`. Nothing may be put
@@ -11,20 +11,20 @@ class AgentGraph < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/agent-habilis/agent-graph/releases/download/v#{version}/agent-graph-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "0c2bd212fe43c5f90f5a0840d085bf910dcbe2d770ae92cb503b7abb59ae1311"
+      sha256 "0a883a5f5827f82e52da5acc116479838be4aa801e6b5493409b672e5fdbec05"
     else
       url "https://github.com/agent-habilis/agent-graph/releases/download/v#{version}/agent-graph-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "d24ed8da9551711703ca39a6a0b1ecd3d4a0874ffb8432fa5e434b0c3209446d"
+      sha256 "fcebb05bfee1478cd82897de3947fd8e8e2a9f96ba2598daad062e7aa45a2f9e"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
       url "https://github.com/agent-habilis/agent-graph/releases/download/v#{version}/agent-graph-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "6772248217b85a4da3891712cb948bdc4a782b70cb2b28cb1c80a015f2fd8ce8"
+      sha256 "8984d450e27016d0e0d1503733ed78fbd63c3d4caf0ece01e26e4412d225bd79"
     elsif Hardware::CPU.arm?
       url "https://github.com/agent-habilis/agent-graph/releases/download/v#{version}/agent-graph-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "d59934a270a4c2a777b7aa1e40745d87f40ae8c2e502f0013fa15986d8deeb4b"
+      sha256 "52ede514ef94a86a1f8a0bb635d611aadb53b74981936a327a629010eba8a1ad"
     end
   end
 
