@@ -38,7 +38,7 @@ class AgentGossip < Formula
   # which harnesses are on the machine. It stays the user's step.
   def caveats
     <<~EOS
-      Connect every agent on this machine to agent-gossip:
+      Install the MCP server and plugins:
       ! agent-gossip plug
 
       Then check the setup with:
