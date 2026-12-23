@@ -38,7 +38,7 @@ class AgentGossip < Formula
   # which harnesses are on the machine. It stays the user's step.
   def caveats
     <<~EOS
-      Install the skills into every harness detected on this machine:
+      Connect every agent on this machine to agent-gossip:
       ! agent-gossip plug
 
       Then check the setup with:
