@@ -44,7 +44,6 @@ class AgentGossip < Formula
       Then check the setup with:
       ! agent-gossip doctor
 
-      Any other MCP client: register `agent-gossip mcp` as a stdio server.
       Docs: https://agent-gossip.com/docs/getting-started/
     EOS
   end
